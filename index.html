@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Destination de Rev' — Agence de voyage à Abidjan | Billets d'avion, Séjours &amp; Villes Phares</title>
+  <meta
+    name="description"
+    content="Destination de Rev', votre agence de voyage à Abidjan Cocody Angré 9e Tranche (Imm. CGK). Explorez Dubaï, Paris, New York, Istanbul, Nice &amp; Monaco, Zanzibar, l'Île Maurice et les Seychelles : billets d'avion, séjours tout compris, activités touristiques et visas."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="index.css?v=5" />
+</head>
+<body>
+  <!-- Curseur personnalisé interactif -->
+  <div id="cur"></div>
+
+  <!-- Barre de navigation translucide -> glassmorphique au scroll -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#" data-home id="brand-logo-link">
+      <img
+        src="assets/logo.svg"
+        alt="Logo Destination de Rev'"
+        class="brand__logo"
+        width="42"
+        height="42"
+      />
+      <span class="brand__txt">Destination de Rev'</span>
+    </a>
+    <div class="vsep"></div>
+    <button class="vis" id="dep-abj-btn" type="button">
+      Départ Abidjan (ABJ)
+      <svg width="10" height="10" viewBox="0 0 10 10">
+        <path d="M2 3.5l3 3 3-3" stroke="currentColor" fill="none" stroke-width="1.3" />
+      </svg>
+    </button>
+
+    <nav class="links" aria-label="Menu principal">
+      <a href="#stays">Séjours &amp; Villes</a>
+      <a href="#activites">Activités</a>
+      <a href="#services">Services &amp; Visas</a>
+      <a href="#agence">Notre Agence</a>
+      <a href="#agence">FAQ</a>
+    </nav>
+
+    <div class="nr">
+      <a
+        class="nr-wa"
+        href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20un%20devis%20billet%20d'avion%20ou%20s%C3%A9jour."
+        target="_blank"
+        rel="noopener"
+        id="nav-wa-btn"
+      >
+        <span>Devis WhatsApp</span>
+      </a>
+      <button class="pillbtn" id="fav-filter-btn" type="button" aria-label="Voir mes favoris">
+        <svg width="16" height="12" viewBox="0 0 16 12" stroke="currentColor" stroke-width="1.5">
+          <path d="M1 1h14M1 6h14M1 11h14" />
+        </svg>
+        <i>
+          <svg viewBox="0 0 24 24">
+            <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" />
+          </svg>
+        </i>
+        <span class="fav-badge" id="fav-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Cinématique Plein Écran avec Rail Orbital, Nuages & Brume -->
+  <section class="hero intro" id="hero">
+    <div class="slides" id="slides">
+      <div class="slide" data-i="0" style="z-index:2;visibility:visible">
+        <div class="ph"><img src="assets/images/ddr/stay-dubai.jpg" alt="Dubaï" style="object-position:center 48%" /></div>
+        <div class="tint"></div>
+        <div class="ttl"><span class="w"><span>BIENVENUE</span></span> <span class="w"><span>À</span></span> <span class="w"><span>DUBAÏ</span></span></div>
+      </div>
+      <div class="slide" data-i="1" style="z-index:0;visibility:hidden">
+        <div class="ph"><img src="assets/images/ddr/stay-nice-monaco.jpg" alt="Nice et Monaco" style="object-position:center 52%" /></div>
+        <div class="tint"></div>
+        <div class="ttl"><span class="w"><span>NICE</span></span> <span class="w"><span>&</span></span> <span class="w"><span>MONACO</span></span></div>
+      </div>
+      <div class="slide" data-i="2" style="z-index:0;visibility:hidden">
+        <div class="ph"><img src="assets/images/ddr/stay-seychelles.jpg" alt="Seychelles" style="object-position:center 50%" /></div>
+        <div class="tint"></div>
+        <div class="ttl"><span class="w"><span>ÉVASION</span></span><br><span class="w"><span>AUX</span></span> <span class="w"><span>ÎLES</span></span></div>
+      </div>
+      <div class="slide" data-i="3" style="z-index:0;visibility:hidden">
+        <div class="ph"><img src="assets/images/ddr/act-seine.jpg" alt="Paris" style="object-position:center 52%" /></div>
+        <div class="tint"></div>
+        <div class="ttl"><span class="w"><span>EXPLOREZ</span></span> <span class="w"><span>PARIS</span></span></div>
+      </div>
+    </div>
+    <div class="mist" id="mist"></div>
+    <div class="topcloud" id="topcloud"><img src="assets/images/clouds.jpg" alt="" /></div>
+    <div class="clouds" id="clouds">
+      <div class="c2"><img src="assets/images/clouds.jpg" alt="" /></div>
+      <div class="c1"><img src="assets/images/clouds.jpg" alt="" /></div>
+    </div>
+    <div class="fade"></div>
+
+    <!-- Rail Orbital à droite : anneaux concentriques, miniatures & légende animée -->
+    <div class="rail" id="rail">
+      <div class="ring" id="r1"></div>
+      <div class="ring" id="r2"></div>
+      <div class="conn" id="conn"></div>
+      <div class="cap" id="cap">
+        <div class="bar"></div>
+        <div class="tx">
+          <h3>Dubaï • 7 nuitées</h3>
+          <p>Musée du Futur, Sheikh Zayed Road, luxe et désert doré dès 1 375 000 F CFA au départ d’Abidjan.</p>
+        </div>
+      </div>
+      <button type="button" class="thumb " data-i="0" aria-label="Afficher Paris"><img src="assets/images/ddr/act-seine.jpg" alt="Paris" /></button>
+      <button type="button" class="thumb " data-i="1" aria-label="Afficher Seychelles"><img src="assets/images/ddr/stay-seychelles.jpg" alt="Seychelles" /></button>
+      <button type="button" class="thumb " data-i="2" aria-label="Afficher Nice et Monaco"><img src="assets/images/ddr/stay-nice-monaco.jpg" alt="Nice et Monaco" /></button>
+      <button type="button" class="thumb on" data-i="3" aria-label="Afficher Dubaï"><img src="assets/images/ddr/stay-dubai.jpg" alt="Dubaï" /></button>
+    </div>
+
+    <!-- Barre de Recherche Interactive avec Popovers (Destinations, Calendrier, Voyageurs) -->
+    <div class="search" id="search">
+      <button class="fld" data-p="dest" type="button" id="fld-dest">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
+          <circle cx="12" cy="9.5" r="2.5" />
+        </svg>
+        <span>
+          <b id="destL">Dubaï</b>
+          <small id="destSub">Choisir une destination</small>
+        </span>
+      </button>
+
+      <button class="fld act" data-p="in" type="button" id="fld-in">
+        <svg viewBox="0 0 24 24">
+          <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </svg>
+        <span>
+          <b>Départ</b>
+          <small id="ciL">Ajouter une date</small>
+        </span>
+      </button>
+
+      <button class="fld" data-p="out" type="button" id="fld-out">
+        <svg viewBox="0 0 24 24">
+          <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </svg>
+        <span>
+          <b>Retour</b>
+          <small id="coL">Ajouter une date</small>
+        </span>
+      </button>
+
+      <button class="fld" data-p="gst" type="button" id="fld-gst">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.2" />
+          <path d="M3 19c.8-3.3 3.2-5 6-5s5.2 1.7 6 5" />
+          <circle cx="17" cy="9" r="2.4" />
+          <path d="M16 14c2.6 0 4.4 1.5 5 4" />
+        </svg>
+        <span>
+          <b>Voyageurs</b>
+          <small id="gL">2 voyageurs</small>
+        </span>
+      </button>
+
+      <button class="send" id="send" type="button" aria-label="Explorer les offres">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 4l18 8-18 8 3.2-8L3 4zm3.2 8H13" />
+        </svg>
+      </button>
+
+      <!-- Popover 1 : Sélecteur de Destination -->
+      <div class="pop dest-pop" id="pDest"></div>
+
+      <!-- Popover 2 : Calendrier Interactif Aller / Retour -->
+      <div class="pop cal" id="pCal" style="left: 26%"></div>
+
+      <!-- Popover 3 : Sélecteur de Voyageurs + Devis WhatsApp direct -->
+      <div class="pop" id="pGst" style="left: auto; right: 20px">
+        <div class="gst">
+          <span>Adultes<small>13 ans et plus</small></span>
+          <div class="step">
+            <button type="button" data-g="a" data-d="-1">−</button>
+            <b id="ga">2</b>
+            <button type="button" data-g="a" data-d="1">+</button>
+          </div>
+        </div>
+        <div class="gst">
+          <span>Enfants<small>2 à 12 ans</small></span>
+          <div class="step">
+            <button type="button" data-g="c" data-d="-1">−</button>
+            <b id="gc">0</b>
+            <button type="button" data-g="c" data-d="1">+</button>
+          </div>
+        </div>
+        <button type="button" class="pop-wa-btn" id="pop-wa-quote">
+          Demander ce devis sur WhatsApp ↗
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grille de Cartes Portraits émergeant des Nuages (Séjours Officiels & Villes Phares) -->
+  <section class="stays" id="stays">
+    <div class="sh">
+      <div>
+        <h2>Séjours Tout Compris &amp; Villes Phares du Monde</h2>
+        <p class="sh-sub">
+          Cliquez sur une destination pour l'ouvrir en plein écran et réserver au départ d'Abidjan.
+        </p>
+      </div>
+      <div class="pills" id="stay-pills">
+        <button type="button" class="see on" data-cat="all">Tout voir (12)</button>
+        <button type="button" class="see" data-cat="sejour">Séjours Tout Compris</button>
+        <button type="button" class="see" data-cat="ville">Villes Phares</button>
+        <button type="button" class="see" data-cat="fav">Favoris ♥</button>
+      </div>
+    </div>
+    <div class="grid" id="stays-grid">
+      <div class="card in" data-idx="0" data-id="dubai">
+        <div class="im"><img src="assets/images/ddr/stay-dubai.jpg" alt="Dubaï — Luxe &amp; Futur" /></div>
+        <div class="sh2"></div>
+        <span class="price">1 375 000 F CFA<em>/7 nuits</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Séjour 7 nuitées</span>
+          <h4>Dubaï — Luxe & Futur</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sheikh Zayed Road, Dubaï</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,9</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="1" data-id="nice-monaco">
+        <div class="im"><img src="assets/images/ddr/stay-nice-monaco.jpg" alt="Nice et Monaco Riviera" /></div>
+        <div class="sh2"></div>
+        <span class="price">1 475 900 F CFA<em>/9 nuits</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Séjour 9 nuitées</span>
+          <h4>Nice et Monaco Riviera</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Baie des Anges, Côte d’Azur</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,9</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="2" data-id="paris">
+        <div class="im"><img src="assets/images/ddr/act-seine.jpg" alt="Paris — Ville Lumière" /></div>
+        <div class="sh2"></div>
+        <span class="price">Vol + Visa<em> dès 25 000 F</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Ville Phare • Europe</span>
+          <h4>Paris — Ville Lumière</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tour Eiffel & Seine, France</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,9</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="3" data-id="zanzibar">
+        <div class="im"><img src="assets/images/ddr/stay-zanzibar.jpg" alt="Zanzibar Évasion Swahilie" /></div>
+        <div class="sh2"></div>
+        <span class="price">1 835 400 F CFA<em>/6 nuits</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Séjour 6 nuitées</span>
+          <h4>Zanzibar Évasion Swahilie</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Archipel de Zanzibar, Tanzanie</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,8</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="4" data-id="new-york">
+        <div class="im"><img src="assets/images/new-york.jpg" alt="New York — Manhattan" /></div>
+        <div class="sh2"></div>
+        <span class="price">Devis Billet<em> ABJ ✈ JFK</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Ville Phare • USA</span>
+          <h4>New York — Manhattan</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>5e Avenue & Broadway, USA</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,9</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="5" data-id="seychelles">
+        <div class="im"><img src="assets/images/ddr/stay-seychelles.jpg" alt="Seychelles Éden Tropical" /></div>
+        <div class="sh2"></div>
+        <span class="price">2 672 300 F CFA<em>/7 nuits</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Séjour 7 nuitées</span>
+          <h4>Seychelles Éden Tropical</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahé & Praslin, Seychelles</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>5,0</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="6" data-id="maurice">
+        <div class="im"><img src="assets/images/ddr/stay-maurice.jpg" alt="Île Maurice Lagon &amp; Morne" /></div>
+        <div class="sh2"></div>
+        <span class="price">2 779 000 F CFA<em>/7 nuits</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Séjour 7 nuitées</span>
+          <h4>Île Maurice Lagon & Morne</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Le Morne, Île Maurice</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,9</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="7" data-id="istanbul">
+        <div class="im"><img src="assets/images/istanbul.jpg" alt="Istanbul — Rives du Bosphore" /></div>
+        <div class="sh2"></div>
+        <span class="price">Devis Billet<em> ABJ ✈ IST</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Ville Phare • Vols Directs</span>
+          <h4>Istanbul — Rives du Bosphore</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Galata & Sultanahmet, Turquie</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,8</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="8" data-id="london">
+        <div class="im"><img src="assets/images/london.jpg" alt="Londres — Westminster" /></div>
+        <div class="sh2"></div>
+        <span class="price">Devis Billet<em> ABJ ✈ LHR</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Ville Phare • Royaume-Uni</span>
+          <h4>Londres — Westminster</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tamise & Mayfair, Londres</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,8</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="9" data-id="barcelona">
+        <div class="im"><img src="assets/images/ddr/act-sagrada.jpg" alt="Barcelone &amp; Sagrada Família" /></div>
+        <div class="sh2"></div>
+        <span class="price">Activités dès<em> 25 000 F CFA</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Ville Phare • Espagne</span>
+          <h4>Barcelone & Sagrada Família</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Catalogne & Madrid, Espagne</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,9</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="10" data-id="rome">
+        <div class="im"><img src="assets/images/rome.jpg" alt="Rome — La Ville Éternelle" /></div>
+        <div class="sh2"></div>
+        <span class="price">Devis Billet<em> ABJ ✈ FCO</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Ville Phare • Italie</span>
+          <h4>Rome — La Ville Éternelle</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Colisée & Vatican, Italie</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>4,9</b></div>
+        </div>
+      </div>
+      <div class="card in" data-idx="11" data-id="tokyo">
+        <div class="im"><img src="assets/images/tokyo.jpg" alt="Tokyo &amp; Horizon Monde" /></div>
+        <div class="sh2"></div>
+        <span class="price">Devis Billet<em> ABJ ✈ TYO</em></span>
+        <button class="heart" type="button" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+        <div class="meta">
+          <span class="meta-badge">Ville Phare • Asie & Maroc</span>
+          <h4>Tokyo & Horizon Monde</h4>
+          <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Shibuya & Mont Fuji, Japon</div>
+          <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><b>5,0</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activités Touristiques & Visites Guidées Officielles -->
+  <section class="sec-wrap" id="activites">
+    <div class="sh">
+      <div>
+        <h2>Activités Touristiques &amp; Excursions</h2>
+        <p class="sh-sub">
+          Billets coupe-file, croisières, spectacles et safaris officiels réservables en F CFA auprès de Destination de Rev'.
+        </p>
+      </div>
+      <div class="pills" id="act-pills">
+        <button type="button" class="see on" data-ac="all">Toutes</button>
+        <button type="button" class="see" data-ac="France">France</button>
+        <button type="button" class="see" data-ac="Émirats">Émirats</button>
+        <button type="button" class="see" data-ac="Espagne">Espagne</button>
+        <button type="button" class="see" data-ac="USA">USA</button>
+        <button type="button" class="see" data-ac="Afrique">Afrique</button>
+      </div>
+    </div>
+    <div class="act-grid" id="act-grid">
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-las-vegas.jpg" alt="Michael Jackson ONE – Cirque du Soleil" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">USA</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>USA</span><span>Las Vegas</span></div>
+            <h3>Michael Jackson ONE – Cirque du Soleil</h3>
+            <p>Hommage acrobatique spectaculaire du Cirque du Soleil au Roi de la Pop à Las Vegas.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>22 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Michael%20Jackson%20ONE%20%E2%80%93%20Cirque%20du%20Soleil%20(Las%20Vegas)%20%C3%A0%2022%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-madrid.jpg" alt="Musée des Illusions – Madrid" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">Espagne</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>Espagne</span><span>Madrid</span></div>
+            <h3>Musée des Illusions – Madrid</h3>
+            <p>Parcours immersif et ludique d’illusions d’optique au cœur de Madrid, idéal en famille.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>25 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Mus%C3%A9e%20des%20Illusions%20%E2%80%93%20Madrid%20(Madrid)%20%C3%A0%2025%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-dubai-desert.jpg" alt="Safari dans le désert de Dubaï" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">Émirats</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>Émirats</span><span>Dubaï</span></div>
+            <h3>Safari dans le désert de Dubaï</h3>
+            <p>Traversée des dunes dorées en quad/4x4 au coucher du soleil et soirée bédouine.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>30 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Safari%20dans%20le%20d%C3%A9sert%20de%20Duba%C3%AF%20(Duba%C3%AF)%20%C3%A0%2030%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-dubai-yacht.jpg" alt="Balade en yacht à Dubaï" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">Émirats</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>Émirats</span><span>Dubaï Marina</span></div>
+            <h3>Balade en yacht à Dubaï</h3>
+            <p>Croisière de prestige devant la skyline de Dubaï Marina, Ain Dubaï et Palm Jumeirah.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>30 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Balade%20en%20yacht%20%C3%A0%20Duba%C3%AF%20(Duba%C3%AF%20Marina)%20%C3%A0%2030%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-seine.jpg" alt="Croisière sur la Seine" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">France</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>France</span><span>Paris</span></div>
+            <h3>Croisière sur la Seine</h3>
+            <p>Découvrez la Tour Eiffel, Notre-Dame et les ponts illuminés de Paris au fil de l’eau.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>30 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Croisi%C3%A8re%20sur%20la%20Seine%20(Paris)%20%C3%A0%2030%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-louvre.jpg" alt="Entrée prioritaire Louvre &amp; La Joconde" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">France</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>France</span><span>Paris</span></div>
+            <h3>Entrée prioritaire Louvre & La Joconde</h3>
+            <p>Accès coupe-file au Musée du Louvre avec accompagnement jusqu’aux chefs-d’œuvre.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>70 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Entr%C3%A9e%20prioritaire%20Louvre%20%26%20La%20Joconde%20(Paris)%20%C3%A0%2070%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-versailles.jpg" alt="Excursion au Château de Versailles" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">France</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>France</span><span>Versailles</span></div>
+            <h3>Excursion au Château de Versailles</h3>
+            <p>Visite de la Galerie des Glaces, des Grands Appartements royaux et des jardins.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>75 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Excursion%20au%20Ch%C3%A2teau%20de%20Versailles%20(Versailles)%20%C3%A0%2075%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-sagrada.jpg" alt="Visite guidée de la Sagrada Família" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">Espagne</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>Espagne</span><span>Barcelone</span></div>
+            <h3>Visite guidée de la Sagrada Família</h3>
+            <p>Accès coupe-file avec guide au chef-d’œuvre architectural d’Antoni Gaudí.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>65 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Visite%20guid%C3%A9e%20de%20la%20Sagrada%20Fam%C3%ADlia%20(Barcelone)%20%C3%A0%2065%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-laperle.jpg" alt="Spectacle « La Perle by Dragone »" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">Émirats</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>Émirats</span><span>Dubaï</span></div>
+            <h3>Spectacle « La Perle by Dragone »</h3>
+            <p>Le grand spectacle aquatique et aérien permanent incontournable de Dubaï.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>60 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Spectacle%20%C2%AB%20La%20Perle%20by%20Dragone%20%C2%BB%20(Duba%C3%AF)%20%C3%A0%2060%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-abudhabi.jpg" alt="Grande Mosquée Sheikh Zayed" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">Émirats</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>Émirats</span><span>Abu Dhabi</span></div>
+            <h3>Grande Mosquée Sheikh Zayed</h3>
+            <p>Excursion d’une journée complète depuis Dubaï vers le joyau d’Abu Dhabi.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>61 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Grande%20Mosqu%C3%A9e%20Sheikh%20Zayed%20(Abu%20Dhabi)%20%C3%A0%2061%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-bahamas.jpg" alt="Escapade aux Bahamas depuis Miami" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">USA</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>USA</span><span>Miami</span></div>
+            <h3>Escapade aux Bahamas depuis Miami</h3>
+            <p>Évasion d’une journée vers les eaux turquoise des Bahamas au départ de la Floride.</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>205 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Escapade%20aux%20Bahamas%20depuis%20Miami%20(Miami)%20%C3%A0%20205%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+      <article class="act-card">
+        <div class="act-media">
+          <img class="act-media__im" src="assets/images/ddr/act-capetown.jpg" alt="Cap de Bonne-Espérance &amp; Montgolfière" />
+          <div class="act-media__shade"></div>
+          <span class="act-media__tag">Afrique</span>
+        </div>
+        <div class="act-body">
+          <div>
+            <div class="act-top"><span>Afrique</span><span>Le Cap & Masai Mara</span></div>
+            <h3>Cap de Bonne-Espérance & Montgolfière</h3>
+            <p>Excursions au Cap & Bo-Kaap (25 000 F CFA) ou vol en montgolfière à Masai Mara (320 000 F CFA).</p>
+          </div>
+          <div class="act-foot">
+            <div class="act-price"><small>À partir de</small>Dès 25 000 F CFA</div>
+            <a class="act-btn" href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20r%C3%A9server%20l'activit%C3%A9%20%3A%20Cap%20de%20Bonne-Esp%C3%A9rance%20%26%20Montgolfi%C3%A8re%20(Le%20Cap%20%26%20Masai%20Mara)%20%C3%A0%20D%C3%A8s%2025%20000%20F%20CFA." target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Nos Services, Bannières Officielles, Visas & Compagnies Aériennes Partenaires -->
+  <section class="sec-wrap" id="services">
+    <div class="sh">
+      <div>
+        <h2>Du rêve à la réservation, nos services à Abidjan</h2>
+        <p class="sh-sub">
+          Billetterie toutes compagnies, assistance Visa, assurance voyage, hôtels, transferts et E-SIM.
+        </p>
+      </div>
+      <a
+        class="see"
+        href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20des%20renseignements%20sur%20vos%20services%20(billet%2C%20visa%2C%20assurance)."
+        target="_blank"
+        rel="noopener"
+      >
+        Parler à un conseiller
+      </a>
+    </div>
+
+    <div class="srv-grid">
+      <article class="srv-card">
+        <div class="srv-photo">
+          <img src="assets/images/ddr/srv-billet.jpg" alt="Billet d'avion au départ d'Abidjan — Destination de Rev'" />
+        </div>
+        <div class="srv-body">
+          <div class="srv-ico">
+            <svg viewBox="0 0 24 24">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+            </svg>
+          </div>
+          <h3>Billets d'avion au meilleur prix</h3>
+          <p>
+            Vols au départ d'Abidjan vers l'Afrique, l'Europe, Dubaï, l'Amérique et l'Asie. Comparaison multi-compagnies, vérification des bagages et envoi du billet électronique sur WhatsApp ou par e-mail.
+          </p>
+          <span class="srv-tag">✦ Devis rapide &amp; paiement sécurisé</span>
+        </div>
+      </article>
+
+      <article class="srv-card">
+        <div class="srv-photo">
+          <img src="assets/images/ddr/srv-visa-dubai.jpg" alt="Assistance Visa Schengen, Dubaï, Zanzibar et assurance voyage" />
+        </div>
+        <div class="srv-body">
+          <div class="srv-ico">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="10" r="2" />
+              <path d="M15 8h2M15 12h2M7 16h10" />
+            </svg>
+          </div>
+          <h3>Assistance Visa &amp; Assurance</h3>
+          <p>
+            Accompagnement complet Visa France / Schengen depuis Abidjan (rendez-vous, formulaire, montage du dossier), Visa Dubaï, e-Visa Zanzibar et assurance voyage conforme aux consulats.
+          </p>
+          <span class="srv-tag">✦ Assistance Visa France : 25 000 F CFA</span>
+        </div>
+      </article>
+
+      <article class="srv-card">
+        <div class="srv-photo">
+          <img src="assets/images/ddr/srv-hotel.jpg" alt="Réservation d'hôtels, transferts et packages Destination de Rev'" />
+        </div>
+        <div class="srv-body">
+          <div class="srv-ico">
+            <svg viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="2" />
+              <path d="M12 18h.01M8.5 8.5a5 5 0 0 1 7 0M10.3 11a2.5 2.5 0 0 1 3.4 0" />
+            </svg>
+          </div>
+          <h3>Hôtels, Transferts &amp; E-SIM</h3>
+          <p>
+            Réservation d'hôtels sélectionnés, transferts privés aéroport-hôtel, packages sur mesure (lune de miel, croisière, famille) et E-SIM Destination de Rev' activée avant votre départ.
+          </p>
+          <span class="srv-tag">✦ Assistance 24h/24 pendant votre voyage</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Bannières Officielles Destination de Rev' -->
+    <div class="ddr-banners">
+      <a
+        class="ddr-banner-card"
+        href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20d%C3%A9couvrir%20vos%20offres%20de%20vols%20et%20s%C3%A9jours."
+        target="_blank"
+        rel="noopener"
+      >
+        <img src="assets/images/ddr/hero-decouvrez.jpg" alt="Découvrez le monde autrement — Destination de Rev'" />
+      </a>
+      <a
+        class="ddr-banner-card"
+        href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20un%20devis%20billet%20d'avion."
+        target="_blank"
+        rel="noopener"
+      >
+        <img src="assets/images/ddr/hero-reves.jpg" alt="Voyager jusqu'au bout de vos rêves — Destination de Rev'" />
+      </a>
+    </div>
+
+    <!-- Bandeau défilant des 17 compagnies aériennes partenaires avec leurs logos officiels -->
+    <div class="marquee-wrap" aria-label="Compagnies aériennes partenaires">
+      <div class="marquee-track" id="airlines-marquee">
+        <span class="air-pill"><img src="assets/images/airlines/air-cote-divoire.png" alt="Air Côte d'Ivoire" /><span>Air Côte d'Ivoire</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-france.png" alt="Air France" /><span>Air France</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/emirates.png" alt="Emirates" /><span>Emirates</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/qatar-airways.png" alt="Qatar Airways" /><span>Qatar Airways</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/turkish-airlines.png" alt="Turkish Airlines" /><span>Turkish Airlines</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/royal-air-maroc.png" alt="Royal Air Maroc" /><span>Royal Air Maroc</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/corsair.png" alt="Corsair" /><span>Corsair</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/ethiopian.png" alt="Ethiopian Airlines" /><span>Ethiopian Airlines</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/brussels-airlines.png" alt="Brussels Airlines" /><span>Brussels Airlines</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-senegal.png" alt="Air Sénégal" /><span>Air Sénégal</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/egyptair.png" alt="EgyptAir" /><span>EgyptAir</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-algerie.png" alt="Air Algérie" /><span>Air Algérie</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/rwandair.png" alt="RwandAir" /><span>RwandAir</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/tunisair.png" alt="Tunisair" /><span>Tunisair</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/south-african.png" alt="South African Airways" /><span>South African Airways</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-burkina.png" alt="Air Burkina" /><span>Air Burkina</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/easyjet.png" alt="easyJet" /><span>easyJet</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-cote-divoire.png" alt="Air Côte d'Ivoire" /><span>Air Côte d'Ivoire</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-france.png" alt="Air France" /><span>Air France</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/emirates.png" alt="Emirates" /><span>Emirates</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/qatar-airways.png" alt="Qatar Airways" /><span>Qatar Airways</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/turkish-airlines.png" alt="Turkish Airlines" /><span>Turkish Airlines</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/royal-air-maroc.png" alt="Royal Air Maroc" /><span>Royal Air Maroc</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/corsair.png" alt="Corsair" /><span>Corsair</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/ethiopian.png" alt="Ethiopian Airlines" /><span>Ethiopian Airlines</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/brussels-airlines.png" alt="Brussels Airlines" /><span>Brussels Airlines</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-senegal.png" alt="Air Sénégal" /><span>Air Sénégal</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/egyptair.png" alt="EgyptAir" /><span>EgyptAir</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-algerie.png" alt="Air Algérie" /><span>Air Algérie</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/rwandair.png" alt="RwandAir" /><span>RwandAir</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/tunisair.png" alt="Tunisair" /><span>Tunisair</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/south-african.png" alt="South African Airways" /><span>South African Airways</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/air-burkina.png" alt="Air Burkina" /><span>Air Burkina</span></span>
+        <span class="air-pill"><img src="assets/images/airlines/easyjet.png" alt="easyJet" /><span>easyJet</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notre Agence (Vraies Photos d'Équipe), Engagement & FAQ Accordéon -->
+  <section class="sec-wrap" id="agence">
+    <div class="ag-grid">
+      <div class="ag-card">
+        <div class="ag-banner">
+          <img src="assets/images/ddr/agence-equipe.jpg" alt="Équipe Destination de Rev' à Abidjan" />
+        </div>
+        <div class="ag-card__inner">
+          <div class="ag-card__head">
+            <img src="assets/logo.svg" alt="Destination de Rev'" width="58" height="58" />
+            <div>
+              <small style="color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; font-size: 11px;">
+                Cocody Angré 9e Tranche • Imm. CGK
+              </small>
+              <div style="font-size: 16px; font-weight: 600;">L'équipe Destination de Rev' à votre écoute</div>
+            </div>
+          </div>
+          <h3>Notre disponibilité sans limite pendant votre voyage</h3>
+          <p>
+            Chez Destination de Rev', notre engagement va au-delà des kilomètres et des heures. Toujours à votre service, où que vous soyez, à tout moment : <strong>votre voyage, notre priorité</strong>.
+          </p>
+          <div class="ag-quote">
+            <p>
+              « Service de qualité, bon accueil et prise en charge. Notre séjour s'est bien passé et tout a été payé avant le départ. Je recommande ! »
+            </p>
+            <b>— Franck POCKPA • Client vérifié ★★★★★</b>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sh" style="margin-bottom: 16px;">
+          <div>
+            <h2>Questions fréquentes (FAQ)</h2>
+            <p class="sh-sub">Tout savoir pour préparer votre voyage depuis Abidjan.</p>
+          </div>
+        </div>
+        <div class="faq-strip" aria-label="Notre agence et nos services officiels">
+          <div class="faq-strip__item">
+            <img src="assets/images/ddr/agence-bureau.jpg" alt="Nos conseillers en agence à Cocody Angré" style="object-position: center 22%;" />
+            <span>Notre équipe en agence</span>
+          </div>
+          <div class="faq-strip__item">
+            <img src="assets/images/ddr/srv-assurance.jpg" alt="Assurance voyage officielle" />
+            <span>Assurance Voyage</span>
+          </div>
+          <div class="faq-strip__item">
+            <img src="assets/images/ddr/srv-transfert.jpg" alt="Transferts privés et packages" />
+            <span>Transferts &amp; Packages</span>
+          </div>
+        </div>
+        <div class="faq-box" id="faq-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bannière Photographique Panoramique avant le Pied de Page -->
+  <section class="cta-banner" aria-label="Réservez votre prochain voyage">
+    <img class="cta-banner__bg" src="assets/images/ddr/hero-fetes.jpg" alt="Offres billets et séjours Destination de Rev'" />
+    <div class="cta-banner__shade"></div>
+    <div class="cta-banner__content">
+      <span class="cta-banner__eyebrow">✦ Départ Abidjan (ABJ) • Assistance 24h/24</span>
+      <h2>Prêt à vivre votre prochain voyage de rêve ?</h2>
+      <p>
+        Nos conseillers de Cocody Angré 9e Tranche (Imm. CGK) vous préparent un devis billet d'avion, séjour tout compris ou dossier Visa sur mesure en quelques minutes.
+      </p>
+      <a
+        class="cta-banner__btn"
+        href="https://wa.me/2250142998961?text=Bonjour%20Destination%20de%20Rev'%2C%20je%20souhaite%20planifier%20mon%20prochain%20voyage%20au%20d%C3%A9part%20d'Abidjan."
+        target="_blank"
+        rel="noopener"
+      >
+        Demander mon devis sur WhatsApp ↗
+      </a>
+    </div>
+    <div class="cta-banner__thumbs" aria-hidden="true">
+      <img src="assets/images/ddr/stay-dubai.jpg" alt="Dubaï 7 nuitées" />
+      <img src="assets/images/ddr/stay-nice-monaco.jpg" alt="Nice et Monaco 9 nuitées" />
+      <img src="assets/images/ddr/stay-zanzibar.jpg" alt="Zanzibar 6 nuitées" />
+      <img src="assets/images/ddr/stay-maurice.jpg" alt="Île Maurice 7 nuitées" />
+    </div>
+  </section>
+
+  <!-- Pied de Page Officiel -->
+  <footer class="foot">
+    <div class="foot-g">
+      <div>
+        <a class="brand" href="#" data-home style="margin-bottom: 12px;">
+          <img src="assets/logo.svg" alt="Logo Destination de Rev'" class="brand__logo" width="42" height="42" />
+          <span class="brand__txt" style="color: #fff;">Destination de Rev'</span>
+        </a>
+        <p style="font-size: 13.5px; line-height: 1.6; opacity: 0.78;">
+          Votre agence de voyage à Abidjan : billetterie aérienne internationale, séjours tout compris, activités touristiques, assistance visa et assurance voyage.
+        </p>
+        <p style="font-size: 12.5px; color: var(--gold); margin-top: 10px;">
+          Lun – Ven : 08h00 – 18h00 • Sam : 09h00 – 12h00
+        </p>
+      </div>
+
+      <div>
+        <h4>Explorer</h4>
+        <ul>
+          <li><a href="#stays">Séjours tout compris</a></li>
+          <li><a href="#stays">Villes phares du monde</a></li>
+          <li><a href="#activites">Activités touristiques</a></li>
+          <li><a href="#services">Assistance Visa &amp; E-SIM</a></li>
+          <li><a href="#agence">Notre agence &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Notre Adresse</h4>
+        <p style="font-size: 13.5px; line-height: 1.68;">
+          <strong style="color: #fff;">Abidjan, Cocody Angré</strong><br />
+          9e Tranche,<br />
+          rez-de-chaussée, Imm. CGK<br />
+          <a href="mailto:info@destinationderev.net" style="color: var(--gold); display: inline-block; margin-top: 6px;">
+            info@destinationderev.net
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <h4>Téléphone &amp; WhatsApp</h4>
+        <ul>
+          <li><a href="https://wa.me/2250142998961" target="_blank" rel="noopener">+225 01 42 998 961</a></li>
+          <li><a href="https://wa.me/2250141008037" target="_blank" rel="noopener">+225 01 41 008 037</a></li>
+          <li><a href="https://wa.me/2250717769845" target="_blank" rel="noopener">+225 07 17 769 845</a></li>
+        </ul>
+        <span class="off-badge">✓ Nos seuls numéros officiels</span>
+      </div>
+    </div>
+
+    <div class="foot-b">
+      <span>© 2026 Destination de Rev' — Mentions légales • Politique de confidentialité • Politique de cookies</span>
+      <span>Paiement accepté : Carte Bancaire &amp; en Agence</span>
+    </div>
+  </footer>
+
+  <!-- Vue Détaillée Plein Écran (Transition Shared-Element #fly) -->
+  <div id="detail" role="dialog" aria-modal="true" aria-label="Détails de la destination">
+    <div class="dband"></div>
+    <div class="dwrap" id="dwrap"></div>
+  </div>
+  <div id="fly"></div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Registre statique d'images pour compatibilité 100% avec le proxy d'aperçu -->
+  <div id="asset-manifest" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0.001;pointer-events:none;bottom:0;right:0;z-index:-1" aria-hidden="true">
+    <img data-rel="assets/logo.svg" src="assets/logo.svg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/stay-dubai.jpg" src="assets/images/ddr/stay-dubai.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/gal-dubai-1.jpg" src="assets/images/ddr/gal-dubai-1.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/gal-dubai-2.jpg" src="assets/images/ddr/gal-dubai-2.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/stay-nice-monaco.jpg" src="assets/images/ddr/stay-nice-monaco.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/stay-nice-monaco-2.jpg" src="assets/images/ddr/stay-nice-monaco-2.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/gal-nice-1.jpg" src="assets/images/ddr/gal-nice-1.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/gal-nice-2.jpg" src="assets/images/ddr/gal-nice-2.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/stay-zanzibar.jpg" src="assets/images/ddr/stay-zanzibar.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/stay-seychelles.jpg" src="assets/images/ddr/stay-seychelles.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/stay-maurice.jpg" src="assets/images/ddr/stay-maurice.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/hero-decouvrez.jpg" src="assets/images/ddr/hero-decouvrez.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/hero-reves.jpg" src="assets/images/ddr/hero-reves.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/hero-fetes.jpg" src="assets/images/ddr/hero-fetes.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/paris.jpg" src="assets/images/paris.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/new-york.jpg" src="assets/images/new-york.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/istanbul.jpg" src="assets/images/istanbul.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/london.jpg" src="assets/images/london.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-sagrada.jpg" src="assets/images/ddr/act-sagrada.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/rome.jpg" src="assets/images/rome.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/tokyo.jpg" src="assets/images/tokyo.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/casablanca.jpg" src="assets/images/casablanca.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/clouds.jpg" src="assets/images/clouds.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/srv-billet.jpg" src="assets/images/ddr/srv-billet.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/srv-visa-dubai.jpg" src="assets/images/ddr/srv-visa-dubai.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/srv-visa-zanzibar.jpg" src="assets/images/ddr/srv-visa-zanzibar.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/srv-assurance.jpg" src="assets/images/ddr/srv-assurance.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/srv-hotel.jpg" src="assets/images/ddr/srv-hotel.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/srv-transfert.jpg" src="assets/images/ddr/srv-transfert.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/srv-package.jpg" src="assets/images/ddr/srv-package.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/agence-equipe.jpg" src="assets/images/ddr/agence-equipe.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/agence-bureau.jpg" src="assets/images/ddr/agence-bureau.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-las-vegas.jpg" src="assets/images/ddr/act-las-vegas.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-madrid.jpg" src="assets/images/ddr/act-madrid.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-dubai-desert.jpg" src="assets/images/ddr/act-dubai-desert.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-dubai-yacht.jpg" src="assets/images/ddr/act-dubai-yacht.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-laperle.jpg" src="assets/images/ddr/act-laperle.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-aindubai.jpg" src="assets/images/ddr/act-aindubai.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-abudhabi.jpg" src="assets/images/ddr/act-abudhabi.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-seine.jpg" src="assets/images/ddr/act-seine.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-louvre.jpg" src="assets/images/ddr/act-louvre.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-versailles.jpg" src="assets/images/ddr/act-versailles.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-notredame.jpg" src="assets/images/ddr/act-notredame.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-bahamas.jpg" src="assets/images/ddr/act-bahamas.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-capetown.jpg" src="assets/images/ddr/act-capetown.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/ddr/act-masaimara.jpg" src="assets/images/ddr/act-masaimara.jpg" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/air-cote-divoire.png" src="assets/images/airlines/air-cote-divoire.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/air-france.png" src="assets/images/airlines/air-france.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/emirates.png" src="assets/images/airlines/emirates.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/qatar-airways.png" src="assets/images/airlines/qatar-airways.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/turkish-airlines.png" src="assets/images/airlines/turkish-airlines.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/royal-air-maroc.png" src="assets/images/airlines/royal-air-maroc.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/corsair.png" src="assets/images/airlines/corsair.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/ethiopian.png" src="assets/images/airlines/ethiopian.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/brussels-airlines.png" src="assets/images/airlines/brussels-airlines.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/air-senegal.png" src="assets/images/airlines/air-senegal.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/egyptair.png" src="assets/images/airlines/egyptair.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/air-algerie.png" src="assets/images/airlines/air-algerie.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/rwandair.png" src="assets/images/airlines/rwandair.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/tunisair.png" src="assets/images/airlines/tunisair.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/south-african.png" src="assets/images/airlines/south-african.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/air-burkina.png" src="assets/images/airlines/air-burkina.png" alt="" width="1" height="1" />
+    <img data-rel="assets/images/airlines/easyjet.png" src="assets/images/airlines/easyjet.png" alt="" width="1" height="1" />
+  </div>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
